@@ -1,0 +1,191 @@
+
+/* =================================
+   DASHBOARD
+================================= */
+
+.dashboard-content {
+    width: 100%;
+}
+
+/* =================================
+   CARDS - INDICADORES E ACESSOS
+================================= */
+
+.card,
+.acesso {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover,
+.acesso:hover {
+    transform: translateY(-4px);
+    border-color: var(--green-primary);
+}
+
+/* =================================
+   INDICADORES
+================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    min-height: 140px;
+    justify-content: space-between;
+}
+
+.card h3 {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.card span {
+    color: var(--text-primary);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* =================================
+   ACESSO RÁPIDO
+================================= */
+
+.acesso-rapido {
+    margin-top: 30px;
+}
+
+.acesso-rapido h2 {
+    color: var(--text-primary);
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.acesso-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.acesso {
+    min-height: 130px;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.acesso h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.acesso p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+}
+/* =========================
+   ÚLTIMOS REPAROS
+========================= */
+
+.ultimos-reparos {
+    margin-top: 30px;
+    width: 100%;
+}
+
+.ultimos-reparos h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: var(--text-primary);
+}
+
+/* Container da tabela */
+.ultimos-reparos table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Cabeçalho */
+.ultimos-reparos th {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    padding: 16px 20px;
+}
+
+/* Células */
+.ultimos-reparos td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--text-primary);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Efeito ao passar o mouse */
+.ultimos-reparos tbody tr {
+    transition: background 0.2s ease;
+}
+
+.ultimos-reparos tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .ultimos-reparos {
+        overflow-x: auto;
+    }
+
+    .ultimos-reparos table {
+        min-width: 550px;
+    }
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-cards,
+    .acesso-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-cards,
+    .acesso-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 120px;
+    }
+
+    .acesso {
+        min-height: 110px;
+    }
+
+}

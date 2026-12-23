@@ -1,0 +1,94 @@
+
+/* ===== SIDEBAR ===== */
+
+.nav-container {
+    width: 250px;
+    min-height: 100vh;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: width 0.3s ease;
+}
+
+/* ===== CABEÇALHO DA SIDEBAR ===== */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.sidebar-header i {
+    color: var(--green-primary);
+    font-size: 25px;
+}
+
+.sidebar-header h1 {
+    font-size: 19px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.sidebar-header span {
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* ===== MENU ===== */
+
+.menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu li a {
+    display: flex;
+    align-items: center;
+    padding: 13px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.menu li a:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.menu li a[aria-current="page"] {
+    background: var(--green-soft);
+    color: var(--green-primary);
+    border-left: 3px solid var(--green-primary);
+}
+
+/* ===== SIDEBAR RECOLHIDA ===== */
+
+.nav-container.collapsed {
+    width: 78px;
+}
+
+.nav-container.collapsed .sidebar-header h1,
+.nav-container.collapsed .sidebar-header span,
+.nav-container.collapsed .menu li a span {
+    display: none;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+    .nav-container {
+        width: 200px;
+    }
+}

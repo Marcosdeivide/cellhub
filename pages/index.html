@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CellHub | Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/sidebar.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <nav class="nav-container" aria-label="Navegação principal">
+        <div class="sidebar-header">
+          <i class="fa-solid fa-toolbox"></i>
+
+          <div>
+            <h1>CellHub</h1>
+            <span>Sistema de gerenciamento</span>
+          </div>
+        </div>
+
+        <ul class="menu">
+          <li>
+            <a href="index.html" aria-current="page">Dashboard</a>
+          </li>
+
+          <li>
+            <a href="estoque.html">Estoque</a>
+          </li>
+
+          <li>
+            <a href="financeiro.html">Financeiro</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Conteúdo principal -->
+      <div class="content">
+        <header class="dashboard-header">
+          <div class="titulo-dashboard">
+            <h2>Dashboard</h2>
+            <p>Visão geral do CellHub</p>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <section class="dashboard-cards" aria-label="Resumo do CellHub">
+            <article class="card">
+              <h3>Reparos</h3>
+              <span id="totalReparos">0</span>
+            </article>
+
+            <article class="card">
+              <h3>Em processo</h3>
+              <span id="emProcesso">0</span>
+            </article>
+
+            <article class="card">
+              <h3>Finalizados</h3>
+              <span id="finalizados">0</span>
+            </article>
+
+            <article class="card">
+              <h3>faturamento do mes</h3>
+              <span id="faturamento">0</span>
+            </article>
+          </section>
+
+          <section class="acesso-rapido">
+            <h2>Acesso rápido</h2>
+
+            <div class="acesso-container">
+              <button class="acesso" type="button">
+                <h3>Novo reparo</h3>
+                <p>Cadastrar aparelho</p>
+              </button>
+
+              <button class="acesso" type="button">
+                <h3>Consultar reparo</h3>
+                <p>Consultar reparos</p>
+              </button>
+
+              <button class="acesso" type="button">
+                <h3>Adicionar peça</h3>
+                <p>Entrada de peça</p>
+              </button>
+
+              <button class="acesso" type="button">
+                <h3>Novo cliente</h3>
+                <p>Cadastrar cliente</p>
+              </button>
+            </div>
+          </section>
+          <section class="ultimos-reparos">
+            <h2>Últimos reparos</h2>
+
+            <table>
+    <caption>Lista dos últimos reparos cadastrados</caption>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Aparelho</th>
+                  <th>Status</th>
+                  <th>Data de entrada</th>
+                </tr>
+              </thead>
+
+              <tbody id="ultimosReparos">
+                <!-- Os últimos reparos serão inseridos aqui via JavaScript -->
+              </tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
