@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CellHub | Financeiro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/financeiro.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <nav class="nav-container" aria-label="Navegação principal">
+
+            <div class="sidebar-header">
+                <i class="fa-solid fa-toolbox"></i>
+
+                <div>
+                    <h1>CellHub</h1>
+                    <span>Sistema de gerenciamento</span>
+                </div>
+            </div>
+
+            <ul class="menu">
+                <li>
+                    <a href="index.html">Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="estoque.html">Estoque</a>
+                </li>
+
+                <li>
+                    <a href="financeiro.html" aria-current="page">
+                        Financeiro
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="content">
+
+            <!-- CABEÇALHO -->
+            <header class="financeiro-header">
+                <div class="titulo-financeiro">
+                    <h2>Financeiro</h2>
+                    <p>Gerencie suas finanças e transações.</p>
+                </div>
+            </header>
+
+            <main class="financeiro-content">
+
+                <!-- CARDS FINANCEIROS -->
+                <section class="financeiro-cards" aria-label="Resumo financeiro">
+
+                    <article class="card">
+                        <h3>Receitas</h3>
+                        <span id="totalreceita">R$ 0,00</span>
+                    </article>
+
+                    <article class="card">
+                        <h3>Despesas</h3>
+                        <span id="totaldespesas">R$ 0,00</span>
+                    </article>
+
+                    <article class="card">
+                        <h3>Saldo atual</h3>
+                        <span id="saidaAtual">R$ 0,00</span>
+                    </article>
+
+                    <article class="card">
+                        <h3>Total de movimentações</h3>
+                        <span id="totalMovimentacao">0</span>
+                    </article>
+
+                </section>
+
+                <!-- GRÁFICO FINANCEIRO -->
+                <section class="area-de-graficos">
+
+                    <div class="graficos">
+
+                        <article class="card-grafico">
+
+                            <div class="grafico-header">
+                                <div>
+                                    <h3>Fluxo financeiro</h3>
+                                    <p>Receitas x Despesas</p>
+                                </div>
+                            </div>
+
+                            <div class="grafico-container">
+                                <canvas id="graficoFinanceiro"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- BIBLIOTECA CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JAVASCRIPT FINANCEIRO -->
+    <script src="../js/financeiro.js"></script>
+
+</body>
+</html>

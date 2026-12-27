@@ -68,9 +68,9 @@
 }
 
 .menu li a[aria-current="page"] {
-    background: var(--green-soft);
-    color: var(--green-primary);
-    border-left: 3px solid var(--green-primary);
+    background: var(--purple-soft-leve);
+    color: var(--bg-primary);
+    border-left: 3px solid var(--purple-soft);
 }
 
 /* ===== SIDEBAR RECOLHIDA ===== */
