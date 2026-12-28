@@ -1,5 +1,9 @@
 
-/* ===== RESET GLOBAL ===== */
+/* ========================================
+   CELLHUB - ESTILOS GLOBAIS
+======================================== */
+
+/* RESET */
 
 * {
     margin: 0;
@@ -7,73 +11,202 @@
     box-sizing: border-box;
 }
 
+/* ========================================
+   VARIÁVEIS GLOBAIS
+======================================== */
+
 :root {
-    --bg-primary: #0B1120;
-    --bg-sidebar: #111827;
-    --bg-card: #182235;
-    --bg-hover: #243247;
+    /* FUNDOS */
+    --bg-primary: #0b0d17;
+    --bg-sidebar: #111421;
+    --bg-card: #171b2b;
+    --bg-hover: #22273a;
 
-    --green-primary: #22C55E;
-    --green-hover: #16A34A;
-    --green-soft: rgba(34, 197, 94, 0.12);
-    --purple-soft: #7c3aed;
-    --purple-soft-leve:#c9aaff;
+    /* ROXO */
+    --purple-primary: #7c3aed;
+    --purple-hover: #6d28d9;
+    --purple-soft: #8b5cf6;
+    --purple-soft-leve: #c9aaff;
+    --purple-background: rgba(124, 58, 237, 0.15);
 
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
+    /* TEXTOS */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
-    --border-color: #263449;
+    /* BORDAS */
+    --border-color: #292d40;
+
+    /* ESTADOS */
+    --color-success: #4ade80;
+    --color-warning: #facc15;
+    --color-danger: #f87171;
+    --color-info: #60a5fa;
+
+    /* EFEITOS */
+    --shadow-card: 0 8px 25px rgba(0, 0, 0, 0.15);
+    --transition: 0.2s ease;
+    --radius-card: 14px;
+    --radius-element: 10px;
 }
+
+/* ========================================
+   BODY
+======================================== */
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
     background: var(--bg-primary);
     color: var(--text-primary);
-    min-height: 100vh;
+
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* ===== ESTRUTURA PRINCIPAL ===== */
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
 
 .container {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
 
 .content {
     flex: 1;
     min-width: 0;
     padding: 30px;
-    transition: margin 0.3s ease;
+
+    transition: var(--transition);
 }
 
-/* ===== CABEÇALHO ===== */
+/* ========================================
+   CABEÇALHOS DAS PÁGINAS
+======================================== */
 
-.dashboard-header {
+.dashboard-header,
+.estoque-header,
+.financeiro-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
+
     margin-bottom: 30px;
 }
 
-.titulo-dashboard h2 {
+.titulo-dashboard h2,
+.titulo-financeiro h2 {
+    color: var(--text-primary);
     font-size: 26px;
     font-weight: 700;
     margin-bottom: 6px;
 }
 
-.titulo-dashboard p {
+.titulo-dashboard p,
+.titulo-financeiro p {
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* ===== RESPONSIVIDADE ===== */
+/* ========================================
+   BOTÕES GLOBAIS
+======================================== */
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--purple-soft);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   CAMPOS DE FORMULÁRIO
+======================================== */
+
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+input,
+select,
+textarea {
+    color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+a {
+    color: inherit;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34394f;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--purple-primary);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
 @media (max-width: 768px) {
+
     .content {
         padding: 20px 15px;
     }
 
-    .titulo-dashboard h2 {
+    .dashboard-header,
+    .estoque-header,
+    .financeiro-header {
+        margin-bottom: 24px;
+    }
+
+    .titulo-dashboard h2,
+    .titulo-financeiro h2 {
         font-size: 22px;
     }
+
+}
+
+@media (max-width: 480px) {
+
+    .content {
+        padding: 18px 12px;
+    }
+
 }

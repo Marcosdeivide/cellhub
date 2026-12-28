@@ -1,14 +1,38 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta
+        name="description"
+        content="CellHub - Gerenciamento de peças e componentes para assistências técnicas."
+    >
+
     <title>CellHub | Estoque</title>
 
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS GLOBAL -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/sidebar.css">
+
+    <!-- CSS DA PÁGINA -->
     <link rel="stylesheet" href="../css/estoque.css">
 </head>
 
@@ -16,127 +40,254 @@
 
     <div class="container">
 
-        <!-- SIDEBAR -->
-        <nav class="nav-container" aria-label="Navegação principal">
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
+        <aside class="nav-container">
 
             <div class="sidebar-header">
-                <i class="fa-solid fa-toolbox"></i>
 
-                <div>
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-toolbox"></i>
+                </div>
+
+                <div class="sidebar-brand">
                     <h1>CellHub</h1>
                     <span>Sistema de gerenciamento</span>
                 </div>
+
             </div>
 
-            <ul class="menu">
-                <li>
-                    <a href="index.html">Dashboard</a>
-                </li>
+            <nav aria-label="Navegação principal">
 
-                <li>
-                    <a href="estoque.html" aria-current="page">Estoque</a>
-                </li>
+                <ul class="menu">
 
-                <li>
-                    <a href="financeiro.html">Financeiro</a>
-                </li>
-            </ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
 
-        </nav>
+                    <li>
+                        <a href="estoque.html" aria-current="page">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span>Estoque</span>
+                        </a>
+                    </li>
 
-        <!-- CONTEÚDO PRINCIPAL -->
+                    <li>
+                        <a href="financeiro.html">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>Financeiro</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="os.html">
+                            <span>orden de serviço</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>CellHub</span>
+                <small>Versão em desenvolvimento</small>
+            </div>
+
+        </aside>
+
+        <!-- =================================
+             CONTEÚDO PRINCIPAL
+        ================================== -->
+
         <div class="content">
 
             <!-- CABEÇALHO -->
+
             <header class="estoque-header">
 
-                <div class="titulo-dashboard">
+                <div class="titulo-estoque">
                     <h2>Estoque</h2>
                     <p>Gerencie suas peças e componentes.</p>
                 </div>
 
-                <button type="button" id="btnAdicionarPeca">
+                <button
+                    type="button"
+                    class="btn-adicionar-peca"
+                    id="btnAdicionarPeca"
+                >
                     <i class="fa-solid fa-plus"></i>
-                    Adicionar peça
+                    <span>Adicionar peça</span>
                 </button>
 
             </header>
 
             <main class="estoque-content">
 
-                <!-- CARDS DE RESUMO -->
-                <section class="estoque-cards" aria-label="Resumo do estoque">
+                <!-- =================================
+                     RESUMO DO ESTOQUE
+                ================================== -->
 
-                    <article class="card">
-                        <h3>Total de peças</h3>
-                        <span id="totalPecas">0</span>
+                <section
+                    class="estoque-cards"
+                    aria-label="Resumo do estoque"
+                >
+
+                    <article class="card estoque-card">
+
+                        <div class="estoque-card-info">
+                            <h3>Total de peças</h3>
+                            <span id="totalPecas">0</span>
+                        </div>
+
+                        <div class="estoque-card-icon icon-blue">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+
                     </article>
 
-                    <article class="card">
-                        <h3>Peças de clientes</h3>
-                        <span id="pecasClientes">0</span>
+                    <article class="card estoque-card">
+
+                        <div class="estoque-card-info">
+                            <h3>Peças de clientes</h3>
+                            <span id="pecasClientes">0</span>
+                        </div>
+
+                        <div class="estoque-card-icon icon-purple">
+                            <i class="fa-solid fa-user-tag"></i>
+                        </div>
+
                     </article>
 
-                    <article class="card">
-                        <h3>Peças da loja</h3>
-                        <span id="pecasLoja">0</span>
+                    <article class="card estoque-card">
+
+                        <div class="estoque-card-info">
+                            <h3>Peças da loja</h3>
+                            <span id="pecasLoja">0</span>
+                        </div>
+
+                        <div class="estoque-card-icon icon-green">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+
                     </article>
 
-                    <article class="card">
-                        <h3>Em manutenção</h3>
-                        <span id="pecasManutencao">0</span>
+                    <article class="card estoque-card">
+
+                        <div class="estoque-card-info">
+                            <h3>Em manutenção</h3>
+                            <span id="pecasManutencao">0</span>
+                        </div>
+
+                        <div class="estoque-card-icon icon-orange">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
                     </article>
 
                 </section>
 
-                <!-- PESQUISA E FILTROS -->
-                <section class="estoque-filtros" aria-label="Pesquisa e filtros">
+                <!-- =================================
+                     PESQUISA E FILTROS
+                ================================== -->
 
-                    <div class="campo-pesquisa">
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                <section
+                    class="estoque-filtros-section"
+                    aria-label="Pesquisa e filtros do estoque"
+                >
 
-                        <input
-                            type="search"
-                            id="buscarPeca"
-                            placeholder="Buscar por peça, modelo ou código..."
-                            aria-label="Buscar peça"
-                        >
+                    <div class="estoque-filtros-header">
+                        <div>
+                            <h3>Pesquisar peças</h3>
+                            <p>Encontre itens utilizando os filtros abaixo.</p>
+                        </div>
                     </div>
 
-                    <select id="filtroTipo" aria-label="Filtrar por tipo">
-                        <option value="">Todos os tipos</option>
-                        <option value="tela">Telas</option>
-                        <option value="bateria">Baterias</option>
-                        <option value="conector">Conectores</option>
-                        <option value="camera">Câmeras</option>
-                        <option value="outros">Outros</option>
-                    </select>
+                    <div class="estoque-filtros">
 
-                    <select id="filtroOrigem" aria-label="Filtrar por origem">
-                        <option value="">Todas as origens</option>
-                        <option value="cliente">Cliente</option>
-                        <option value="loja">Loja</option>
-                    </select>
+                        <div class="campo-pesquisa">
 
-                    <select id="filtroStatus" aria-label="Filtrar por status">
-                        <option value="">Todos os status</option>
-                        <option value="disponivel">Disponível</option>
-                        <option value="em-uso">Em uso</option>
-                        <option value="manutencao">Manutenção</option>
-                    </select>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="buscarPeca"
+                                placeholder="Buscar por peça, modelo ou código..."
+                                aria-label="Buscar peça por nome, modelo ou código"
+                            >
+
+                        </div>
+
+                        <select
+                            id="filtroTipo"
+                            aria-label="Filtrar por tipo de peça"
+                        >
+                            <option value="">Todos os tipos</option>
+                            <option value="tela">Telas</option>
+                            <option value="bateria">Baterias</option>
+                            <option value="conector">Conectores</option>
+                            <option value="camera">Câmeras</option>
+                            <option value="outros">Outros</option>
+                        </select>
+
+                        <select
+                            id="filtroOrigem"
+                            aria-label="Filtrar por origem"
+                        >
+                            <option value="">Todas as origens</option>
+                            <option value="cliente">Cliente</option>
+                            <option value="loja">Loja</option>
+                        </select>
+
+                        <select
+                            id="filtroStatus"
+                            aria-label="Filtrar por status"
+                        >
+                            <option value="">Todos os status</option>
+                            <option value="disponivel">Disponível</option>
+                            <option value="em-uso">Em uso</option>
+                            <option value="manutencao">Manutenção</option>
+                        </select>
+
+                    </div>
 
                 </section>
 
-                <!-- TABELA DE ESTOQUE -->
-                <section class="estoque-table" aria-label="Lista de peças">
+                <!-- =================================
+                     TABELA DE ESTOQUE
+                ================================== -->
+
+                <section
+                    class="estoque-table"
+                    aria-label="Lista de peças cadastradas"
+                >
 
                     <div class="tabela-header">
-                        <h3>Peças cadastradas</h3>
+
+                        <div>
+                            <h3>Peças cadastradas</h3>
+                            <p>Visualize e gerencie os itens do estoque.</p>
+                        </div>
+
+                        <span class="tabela-indicador">
+                            <i class="fa-solid fa-box"></i>
+                            Estoque
+                        </span>
+
                     </div>
 
                     <div class="tabela-container">
 
                         <table>
+
+                            <caption>
+                                Lista de peças cadastradas no estoque do CellHub.
+                            </caption>
 
                             <thead>
                                 <tr>
@@ -152,10 +303,21 @@
                             </thead>
 
                             <tbody id="estoqueTableBody">
-                                <!-- Produtos inseridos pelo JavaScript -->
+
+                                <!--
+                                    Os registros serão inseridos
+                                    dinamicamente pelo JavaScript.
+                                -->
+
                             </tbody>
 
                         </table>
+
+                        <div class="estoque-vazio" id="estoqueVazio">
+                            <i class="fa-solid fa-box-open"></i>
+                            <h4>Nenhuma peça cadastrada</h4>
+                            <p>As peças adicionadas aparecerão nesta tabela.</p>
+                        </div>
 
                     </div>
 
@@ -167,7 +329,8 @@
 
     </div>
 
-    <script src="../js/estoque.js"></script>
+    <!-- JAVASCRIPT DO ESTOQUE -->
+    <!-- Será conectado quando criarmos estoque.js -->
 
 </body>
 </html>

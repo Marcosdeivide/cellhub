@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gestão de ordens de serviço do CellHub."
+    />
+    <title>CellHub | Ordens de Serviço</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Mantém o padrão visual compartilhado do CellHub. -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/sidebar.css" />
+    <link rel="stylesheet" href="../css/os.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="nav-container">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <div class="sidebar-brand">
+            <h1>CellHub</h1>
+            <span>Sistema de gerenciamento</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal">
+          <ul class="menu">
+            <li>
+              <a href="index.html"
+                ><i class="fa-solid fa-house"></i><span>Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="estoque.html"
+                ><i class="fa-solid fa-boxes-stacked"></i
+                ><span>Estoque</span></a
+              >
+            </li>
+            <li>
+              <a href="financeiro.html"
+                ><i class="fa-solid fa-wallet"></i><span>Financeiro</span></a
+              >
+            </li>
+            <li>
+              <a href="os.html" aria-current="page" class="active"
+                ><i class="fa-solid fa-clipboard-list"></i
+                ><span>Ordens de Serviço</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>CellHub</span>
+          <small>Versão em desenvolvimento</small>
+        </div>
+      </aside>
+
+      <main class="content os-page">
+        <header class="os-header">
+          <div>
+            <span class="eyebrow">OPERAÇÃO</span>
+            <h2>Ordens de Serviço</h2>
+            <p>
+              Gerencie reparos, acompanhe etapas e controle os valores de cada
+              atendimento.
+            </p>
+          </div>
+          <button class="btn-primary" id="btnNovaOS" type="button">
+            <i class="fa-solid fa-plus"></i> Nova ordem
+          </button>
+        </header>
+
+        <section class="os-metrics" aria-label="Resumo das ordens de serviço">
+          <article class="metric-card">
+            <div class="metric-icon purple">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <div>
+              <span>Total de OS</span><strong id="totalOS">0</strong
+              ><small>Ordens cadastradas</small>
+            </div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon blue">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <div>
+              <span>Em andamento</span><strong id="osAndamento">0</strong
+              ><small>Em reparo</small>
+            </div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon green">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <span>Concluídas</span><strong id="osConcluidas">0</strong
+              ><small>Prontas para entrega</small>
+            </div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon orange">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div>
+              <span>Aguardando</span><strong id="osAguardando">0</strong
+              ><small>Cliente ou peça</small>
+            </div>
+          </article>
+        </section>
+
+        <section class="os-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Atendimentos</h3>
+              <p>Consulte e atualize as ordens de serviço da assistência.</p>
+            </div>
+            <div class="os-filters">
+              <label class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  id="campoBusca"
+                  type="search"
+                  placeholder="Buscar OS, cliente ou aparelho..."
+                  autocomplete="off"
+                />
+              </label>
+              <select id="filtroStatus" aria-label="Filtrar por status">
+                <option value="todos">Todos os status</option>
+                <option value="aberta">Aberta</option>
+                <option value="em_andamento">Em andamento</option>
+                <option value="aguardando_peca">Aguardando peça</option>
+                <option value="aguardando_aprovacao">
+                  Aguardando aprovação
+                </option>
+                <option value="concluida">Concluída</option>
+                <option value="entregue">Entregue</option>
+                <option value="cancelada">Cancelada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="os-table">
+              <thead>
+                <tr>
+                  <th>Nº OS</th>
+                  <th>Cliente / aparelho</th>
+                  <th>Entrada</th>
+                  <th>Responsável</th>
+                  <th>Valor</th>
+                  <th>Saldo</th>
+                  <th>Status</th>
+                  <th class="actions-heading">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="listaOS"></tbody>
+            </table>
+            <div class="empty-state" id="estadoVazio">
+              <div class="empty-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <h3>Nenhuma ordem encontrada</h3>
+              <p>Cadastre a primeira OS ou ajuste os filtros da busca.</p>
+              <button class="btn-secondary" id="btnPrimeiraOS" type="button">
+                Criar primeira OS
+              </button>
+            </div>
+          </div>
+          <div class="table-footer">
+            <span id="contadorOS">0 ordens</span
+            ><span>Os dados desta versão são salvos neste navegador.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal de cadastro/edição -->
+    <div class="modal-overlay" id="modalOS" aria-hidden="true">
+      <section
+        class="os-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModal"
+      >
+        <header class="modal-header">
+          <div>
+            <span class="eyebrow">ATENDIMENTO</span>
+            <h2 id="tituloModal">Nova ordem de serviço</h2>
+            <p>Preencha os dados do cliente, aparelho e reparo.</p>
+          </div>
+          <button
+            class="icon-button"
+            type="button"
+            id="btnFecharModal"
+            aria-label="Fechar modal"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </header>
+
+        <form id="formOS">
+          <input type="hidden" id="osId" />
+          <div class="form-section">
+            <h3><i class="fa-regular fa-user"></i> Cliente e aparelho</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="numeroOS">Número da OS</label>
+                <input id="numeroOS" name="numero" type="text" readonly />
+              </div>
+              <div class="form-group">
+                <label for="dataOS">Data de entrada *</label>
+                <input id="dataOS" name="data" type="date" required />
+              </div>
+              <div class="form-group span-2">
+                <label for="clienteOS">Nome do cliente *</label>
+                <input
+                  id="clienteOS"
+                  name="cliente"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Nome completo"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="telefoneOS">Telefone / WhatsApp *</label>
+                <input
+                  id="telefoneOS"
+                  name="telefone"
+                  type="tel"
+                  maxlength="20"
+                  placeholder="(11) 99999-9999"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="marcaOS">Marca *</label>
+                <input
+                  id="marcaOS"
+                  name="marca"
+                  type="text"
+                  maxlength="50"
+                  placeholder="Apple, Samsung..."
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="modeloOS">Modelo *</label>
+                <input
+                  id="modeloOS"
+                  name="modelo"
+                  type="text"
+                  maxlength="80"
+                  placeholder="iPhone 12, Galaxy A54..."
+                  required
+                />
+              </div>
+              <div class="form-group span-2">
+                <label for="imeiOS">IMEI (opcional)</label>
+                <input
+                  id="imeiOS"
+                  name="imei"
+                  type="text"
+                  maxlength="30"
+                  placeholder="Identificação do aparelho"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>
+              <i class="fa-solid fa-screwdriver-wrench"></i> Serviço e
+              diagnóstico
+            </h3>
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label for="defeitoOS">Defeito relatado *</label>
+                <textarea
+                  id="defeitoOS"
+                  name="defeito"
+                  rows="2"
+                  maxlength="1000"
+                  placeholder="O que o cliente informou?"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-group span-2">
+                <label for="diagnosticoOS">Diagnóstico técnico</label>
+                <textarea
+                  id="diagnosticoOS"
+                  name="diagnostico"
+                  rows="2"
+                  maxlength="1000"
+                  placeholder="Causa identificada após avaliação..."
+                ></textarea>
+              </div>
+              <div class="form-group span-2">
+                <label for="servicoOS">Serviço a realizar / realizado</label>
+                <textarea
+                  id="servicoOS"
+                  name="servico"
+                  rows="2"
+                  maxlength="1000"
+                  placeholder="Ex.: substituição de tela, troca de conector..."
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="responsavelOS">Técnico responsável</label>
+                <input
+                  id="responsavelOS"
+                  name="responsavel"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Nome do técnico"
+                />
+              </div>
+              <div class="form-group">
+                <label for="statusOS">Status *</label>
+                <select id="statusOS" name="status" required>
+                  <option value="aberta">Aberta</option>
+                  <option value="em_andamento">Em andamento</option>
+                  <option value="aguardando_peca">Aguardando peça</option>
+                  <option value="aguardando_aprovacao">
+                    Aguardando aprovação
+                  </option>
+                  <option value="concluida">Concluída</option>
+                  <option value="entregue">Entregue</option>
+                  <option value="cancelada">Cancelada</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><i class="fa-solid fa-receipt"></i> Valores</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="valorPecasOS">Total de peças (R$)</label>
+                <input
+                  id="valorPecasOS"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                />
+              </div>
+              <div class="form-group">
+                <label for="maoObraOS">Mão de obra (R$)</label>
+                <input
+                  id="maoObraOS"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                />
+              </div>
+              <div class="form-group">
+                <label for="descontoOS">Desconto (R$)</label>
+                <input
+                  id="descontoOS"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                />
+              </div>
+              <div class="form-group">
+                <label for="valorPagoOS">Valor já recebido (R$)</label>
+                <input
+                  id="valorPagoOS"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                />
+              </div>
+              <div class="form-group span-2">
+                <div class="totals-preview">
+                  <div>
+                    <span>Total da OS</span
+                    ><strong id="previewTotal">R$ 0,00</strong>
+                  </div>
+                  <div>
+                    <span>Saldo pendente</span
+                    ><strong id="previewSaldo">R$ 0,00</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group span-2">
+                <label for="observacoesOS">Observações internas</label>
+                <textarea
+                  id="observacoesOS"
+                  name="observacoes"
+                  rows="2"
+                  maxlength="1000"
+                  placeholder="Acessórios recebidos, riscos, senha informada pelo cliente (evite registrar senhas), condições do aparelho..."
+                ></textarea>
+              </div>
+            </div>
+            <p class="form-note">
+              <i class="fa-solid fa-circle-info"></i> Nesta etapa, o valor de
+              peças é informado manualmente. A baixa automática do estoque será
+              integrada quando conectarmos os módulos pela API.
+            </p>
+          </div>
+
+          <footer class="modal-actions">
+            <button type="button" class="btn-secondary" id="btnCancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar ordem
+            </button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <script src="../js/os.js" defer></script>
+  </body>
+</html>

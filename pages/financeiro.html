@@ -1,120 +1,193 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>CellHub | Financeiro</title>
 
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Estilos -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/sidebar.css">
     <link rel="stylesheet" href="../css/financeiro.css">
 </head>
 
 <body>
+
     <div class="container">
 
         <!-- SIDEBAR -->
-        <nav class="nav-container" aria-label="Navegação principal">
+        <aside class="nav-container">
 
             <div class="sidebar-header">
-                <i class="fa-solid fa-toolbox"></i>
 
-                <div>
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-toolbox"></i>
+                </div>
+
+                <div class="sidebar-brand">
                     <h1>CellHub</h1>
                     <span>Sistema de gerenciamento</span>
                 </div>
+
             </div>
 
-            <ul class="menu">
-                <li>
-                    <a href="index.html">Dashboard</a>
-                </li>
+            <nav aria-label="Navegação principal">
 
-                <li>
-                    <a href="estoque.html">Estoque</a>
-                </li>
+                <ul class="menu">
 
-                <li>
-                    <a href="financeiro.html" aria-current="page">
-                        Financeiro
-                    </a>
-                </li>
-            </ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
 
-        </nav>
+                    <li>
+                        <a href="estoque.html">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span>Estoque</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="financeiro.html" aria-current="page">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>Financeiro</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="os.html">
+                            <span>orden de serviço</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>CellHub</span>
+                <small>Versão em desenvolvimento</small>
+            </div>
+
+        </aside>
+
 
         <!-- CONTEÚDO PRINCIPAL -->
-        <div class="content">
+        <main class="content">
 
             <!-- CABEÇALHO -->
             <header class="financeiro-header">
+
                 <div class="titulo-financeiro">
                     <h2>Financeiro</h2>
-                    <p>Gerencie suas finanças e transações.</p>
+                    <p>Acompanhe suas receitas, despesas e movimentações.</p>
                 </div>
+
             </header>
 
-            <main class="financeiro-content">
 
-                <!-- CARDS FINANCEIROS -->
+            <div class="financeiro-content">
+
+                <!-- INDICADORES -->
                 <section class="financeiro-cards" aria-label="Resumo financeiro">
 
                     <article class="card">
-                        <h3>Receitas</h3>
-                        <span id="totalreceita">R$ 0,00</span>
+                        <div class="card-info">
+                            <h3>Total de receitas</h3>
+                            <span id="totalreceita">R$ 0,00</span>
+                        </div>
+
+                        <div class="card-icon icon-green">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
                     </article>
 
-                    <article class="card">
-                        <h3>Despesas</h3>
-                        <span id="totaldespesas">R$ 0,00</span>
-                    </article>
 
                     <article class="card">
-                        <h3>Saldo atual</h3>
-                        <span id="saidaAtual">R$ 0,00</span>
+                        <div class="card-info">
+                            <h3>Total de despesas</h3>
+                            <span id="totaldespesas">R$ 0,00</span>
+                        </div>
+
+                        <div class="card-icon icon-orange">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                        </div>
                     </article>
 
+
                     <article class="card">
-                        <h3>Total de movimentações</h3>
-                        <span id="totalMovimentacao">0</span>
+                        <div class="card-info">
+                            <h3>Saldo atual</h3>
+                            <span id="saidaAtual">R$ 0,00</span>
+                        </div>
+
+                        <div class="card-icon icon-purple">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </article>
+
+
+                    <article class="card">
+                        <div class="card-info">
+                            <h3>Movimentações</h3>
+                            <span id="totalMovimentacao">0</span>
+                        </div>
+
+                        <div class="card-icon icon-blue">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
                     </article>
 
                 </section>
 
-                <!-- GRÁFICO FINANCEIRO -->
-                <section class="area-de-graficos">
 
-                    <div class="graficos">
+                <!-- GRÁFICO -->
+                <section class="financeiro-grafico">
 
-                        <article class="card-grafico">
+                    <div class="grafico-header">
 
-                            <div class="grafico-header">
-                                <div>
-                                    <h3>Fluxo financeiro</h3>
-                                    <p>Receitas x Despesas</p>
-                                </div>
-                            </div>
+                        <div>
+                            <h3>Fluxo financeiro</h3>
+                            <p>Comparativo de receitas e despesas dos últimos 7 dias.</p>
+                        </div>
 
-                            <div class="grafico-container">
-                                <canvas id="graficoFinanceiro"></canvas>
-                            </div>
+                        <span class="grafico-indicador">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Últimos 7 dias
+                        </span>
 
-                        </article>
+                    </div>
 
+                    <div class="grafico-container">
+                        <canvas id="graficoFinanceiro"></canvas>
                     </div>
 
                 </section>
 
-            </main>
-        </div>
+            </div>
+
+        </main>
+
     </div>
 
-    <!-- BIBLIOTECA CHART.JS -->
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- JAVASCRIPT FINANCEIRO -->
+    <!-- JavaScript financeiro -->
     <script src="../js/financeiro.js"></script>
 
 </body>

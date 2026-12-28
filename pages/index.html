@@ -1,122 +1,278 @@
-<!doctype html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CellHub - Sistema de gerenciamento para assistências técnicas de celulares.">
 
     <title>CellHub | Dashboard</title>
 
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/sidebar.css" />
-    <link rel="stylesheet" href="../css/dashboard.css" />
-  </head>
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <body>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
     <div class="container">
-      <!-- Sidebar -->
-      <nav class="nav-container" aria-label="Navegação principal">
-        <div class="sidebar-header">
-          <i class="fa-solid fa-toolbox"></i>
 
-          <div>
-            <h1>CellHub</h1>
-            <span>Sistema de gerenciamento</span>
-          </div>
+        <!-- SIDEBAR -->
+        <aside class="nav-container">
+
+            <div class="sidebar-header">
+
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-toolbox"></i>
+                </div>
+
+                <div class="sidebar-brand">
+                    <h1>CellHub</h1>
+                    <span>Sistema de gerenciamento</span>
+                </div>
+
+            </div>
+
+            <nav aria-label="Navegação principal">
+
+                <ul class="menu">
+
+                    <li>
+                        <a href="index.html" aria-current="page">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="estoque.html">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span>Estoque</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="financeiro.html">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>Financeiro</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="os.html">
+                            <span>orden de serviço</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>CellHub</span>
+                <small>Versão em desenvolvimento</small>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="content">
+
+            <!-- CABEÇALHO -->
+            <header class="dashboard-header">
+
+                <div class="titulo-dashboard">
+                    <h2>Dashboard</h2>
+                    <p>Bem-vindo ao painel de gerenciamento do CellHub.</p>
+                </div>
+
+            </header>
+
+            <main class="dashboard-content">
+
+                <!-- INDICADORES -->
+                <section
+                    class="dashboard-cards"
+                    aria-label="Indicadores gerais"
+                >
+
+                    <article class="card">
+
+                        <div class="card-info">
+                            <h3>Total de reparos</h3>
+                            <span id="totalReparos">0</span>
+                        </div>
+
+                        <div class="card-icon icon-blue">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-info">
+                            <h3>Em processo</h3>
+                            <span id="emProcesso">0</span>
+                        </div>
+
+                        <div class="card-icon icon-orange">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-info">
+                            <h3>Finalizados</h3>
+                            <span id="finalizados">0</span>
+                        </div>
+
+                        <div class="card-icon icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-info">
+                            <h3>Faturamento do mês</h3>
+                            <span id="faturamento">R$ 0,00</span>
+                        </div>
+
+                        <div class="card-icon icon-purple">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- ACESSO RÁPIDO -->
+                <section class="acesso-rapido">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Acesso rápido</h2>
+                            <p>Atalhos para as principais áreas do sistema.</p>
+                        </div>
+                    </div>
+
+                    <div class="acesso-container">
+
+                        <button class="acesso" type="button">
+
+                            <div class="acesso-icon">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+
+                            <div>
+                                <h3>Novo reparo</h3>
+                                <p>Cadastrar aparelho</p>
+                            </div>
+
+                        </button>
+
+                        <button class="acesso" type="button">
+
+                            <div class="acesso-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+
+                            <div>
+                                <h3>Consultar reparo</h3>
+                                <p>Consultar serviços</p>
+                            </div>
+
+                        </button>
+
+                        <a class="acesso" href="estoque.html">
+
+                            <div class="acesso-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+
+                            <div>
+                                <h3>Adicionar peça</h3>
+                                <p>Acessar estoque</p>
+                            </div>
+
+                        </a>
+
+                        <button class="acesso" type="button">
+
+                            <div class="acesso-icon">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+
+                            <div>
+                                <h3>Novo cliente</h3>
+                                <p>Cadastrar cliente</p>
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- ÚLTIMOS REPAROS -->
+                <section class="ultimos-reparos">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Últimos reparos</h2>
+                            <p>Acompanhe os serviços recentes.</p>
+                        </div>
+                    </div>
+
+                    <div class="tabela-container">
+
+                        <table>
+
+                            <caption>
+                                Lista dos últimos reparos cadastrados
+                            </caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Aparelho</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Data de entrada</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ultimosReparos">
+
+                                <!-- Dados inseridos futuramente pelo JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </main>
+
         </div>
 
-        <ul class="menu">
-          <li>
-            <a href="index.html" aria-current="page">Dashboard</a>
-          </li>
-
-          <li>
-            <a href="estoque.html">Estoque</a>
-          </li>
-
-          <li>
-            <a href="financeiro.html">Financeiro</a>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- Conteúdo principal -->
-      <div class="content">
-        <header class="dashboard-header">
-          <div class="titulo-dashboard">
-            <h2>Dashboard</h2>
-            <p>Visão geral do CellHub</p>
-          </div>
-        </header>
-
-        <main class="dashboard-content">
-          <section class="dashboard-cards" aria-label="Resumo do CellHub">
-            <article class="card">
-              <h3>Reparos</h3>
-              <span id="totalReparos">0</span>
-            </article>
-
-            <article class="card">
-              <h3>Em processo</h3>
-              <span id="emProcesso">0</span>
-            </article>
-
-            <article class="card">
-              <h3>Finalizados</h3>
-              <span id="finalizados">0</span>
-            </article>
-
-            <article class="card">
-              <h3>faturamento do mes</h3>
-              <span id="faturamento">0</span>
-            </article>
-          </section>
-
-          <section class="acesso-rapido">
-            <h2>Acesso rápido</h2>
-
-            <div class="acesso-container">
-              <button class="acesso" type="button">
-                <h3>Novo reparo</h3>
-                <p>Cadastrar aparelho</p>
-              </button>
-
-              <button class="acesso" type="button">
-                <h3>Consultar reparo</h3>
-                <p>Consultar reparos</p>
-              </button>
-
-              <button class="acesso" type="button">
-                <h3>Adicionar peça</h3>
-                <p>Entrada de peça</p>
-              </button>
-
-              <button class="acesso" type="button">
-                <h3>Novo cliente</h3>
-                <p>Cadastrar cliente</p>
-              </button>
-            </div>
-          </section>
-          <section class="ultimos-reparos">
-            <h2>Últimos reparos</h2>
-
-            <table>
-    <caption>Lista dos últimos reparos cadastrados</caption>
-              <thead>
-                <tr>
-                  <th>Cliente</th>
-                  <th>Aparelho</th>
-                  <th>Status</th>
-                  <th>Data de entrada</th>
-                </tr>
-              </thead>
-
-              <tbody id="ultimosReparos">
-                <!-- Os últimos reparos serão inseridos aqui via JavaScript -->
-              </tbody>
-            </table>
-          </section>
-        </main>
-      </div>
     </div>
-  </body>
+
+</body>
 </html>

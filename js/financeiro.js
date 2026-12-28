@@ -1,37 +1,38 @@
 
-const ctx = document.getElementById("graficoFinanceiro");
+/* =========================================
+   CELLHUB - FINANCEIRO
+========================================= */
 
-// Chave utilizada para armazenar as movimentações
+
+/* =========================================
+   CONFIGURAÇÕES
+========================================= */
+
 const CHAVE_FINANCEIRO = "movimentacoesFinanceiras";
 
-// Datas dos últimos 7 dias
-function obterUltimosDias() {
-    const dias = [];
+const elementoGrafico = document.getElementById("graficoFinanceiro");
 
-    for (let i = 6; i >= 0; i--) {
-        const data = new Date();
-        data.setHours(0, 0, 0, 0);
-        data.setDate(data.getDate() - i);
+const elementoReceitas = document.getElementById("totalreceita");
+const elementoDespesas = document.getElementById("totaldespesas");
+const elementoSaldo = document.getElementById("saidaAtual");
+const elementoMovimentacoes = document.getElementById("totalMovimentacao");
 
-        dias.push(data);
-    }
 
-    return dias;
+/* =========================================
+   FORMATAÇÃO
+========================================= */
+
+const formatadorMoeda = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+
+function formatarMoeda(valor) {
+    return formatadorMoeda.format(valor);
 }
 
-// Buscar movimentações no localStorage
-function buscarMovimentacoes() {
-    try {
-        return JSON.parse(
-            localStorage.getItem(CHAVE_FINANCEIRO)
-        ) || [];
-    } catch (erro) {
-        console.error("Erro ao buscar movimentações:", erro);
-        return [];
-    }
-}
 
-// Formatar data para comparação
 function formatarData(data) {
     return [
         data.getFullYear(),
@@ -40,17 +41,135 @@ function formatarData(data) {
     ].join("-");
 }
 
-// Verificar se existem movimentações
-function possuiDados() {
-    return buscarMovimentacoes().length > 0;
+
+/* =========================================
+   BUSCAR MOVIMENTAÇÕES
+========================================= */
+
+function buscarMovimentacoes() {
+
+    try {
+
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE_FINANCEIRO)
+        );
+
+        return Array.isArray(dados) ? dados : [];
+
+    } catch (erro) {
+
+        console.error("Erro ao buscar movimentações:", erro);
+        return [];
+
+    }
+
 }
 
-// Plugin para mostrar mensagem quando não existem dados
+
+/* =========================================
+   CALCULAR RESUMO FINANCEIRO
+========================================= */
+
+function calcularResumoFinanceiro() {
+
+    const movimentacoes = buscarMovimentacoes();
+
+    let receitas = 0;
+    let despesas = 0;
+
+    movimentacoes.forEach(item => {
+
+        const valor = Number(item.valor);
+
+        if (!Number.isFinite(valor) || valor < 0) return;
+
+        if (item.tipo === "receita") {
+            receitas += valor;
+        }
+
+        if (item.tipo === "despesa") {
+            despesas += valor;
+        }
+
+    });
+
+    const saldo = receitas - despesas;
+
+    return {
+        receitas,
+        despesas,
+        saldo,
+        totalMovimentacoes: movimentacoes.length
+    };
+
+}
+
+
+/* =========================================
+   ATUALIZAR CARDS
+========================================= */
+
+function atualizarCardsFinanceiros() {
+
+    const resumo = calcularResumoFinanceiro();
+
+    elementoReceitas.textContent = formatarMoeda(resumo.receitas);
+
+    elementoDespesas.textContent = formatarMoeda(resumo.despesas);
+
+    elementoSaldo.textContent = formatarMoeda(resumo.saldo);
+
+    elementoMovimentacoes.textContent = resumo.totalMovimentacoes;
+
+    // Cor do saldo conforme o resultado
+    elementoSaldo.style.color = resumo.saldo < 0
+        ? "#f87171"
+        : "#4ade80";
+
+}
+
+
+/* =========================================
+   OBTER ÚLTIMOS 7 DIAS
+========================================= */
+
+function obterUltimosDias() {
+
+    const dias = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const data = new Date();
+
+        data.setHours(0, 0, 0, 0);
+        data.setDate(data.getDate() - i);
+
+        dias.push(data);
+
+    }
+
+    return dias;
+
+}
+
+
+/* =========================================
+   PLUGIN DE ESTADO VAZIO
+========================================= */
+
 const mensagemVazia = {
+
     id: "mensagemVazia",
 
     afterDraw(chart) {
-        if (possuiDados()) return;
+
+        const datasets = chart.data.datasets;
+
+        const possuiDados = datasets.some(dataset =>
+            dataset.data.some(valor => Number(valor) > 0)
+        );
+
+        if (possuiDados) return;
 
         const { ctx, chartArea } = chart;
 
@@ -60,32 +179,48 @@ const mensagemVazia = {
 
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "14px sans-serif";
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "13px Poppins";
 
         ctx.fillText(
-            "Nenhuma movimentação registrada",
+            "Nenhuma movimentação nos últimos 7 dias",
             (chartArea.left + chartArea.right) / 2,
             (chartArea.top + chartArea.bottom) / 2
         );
 
         ctx.restore();
+
     }
+
 };
 
-// Criar gráfico
-const graficoFinanceiro = new Chart(ctx, {
+
+/* =========================================
+   CRIAR GRÁFICO
+========================================= */
+
+const graficoFinanceiro = new Chart(elementoGrafico, {
+
     type: "line",
 
     data: {
+
         labels: [],
 
         datasets: [
+
             {
                 label: "Receitas",
                 data: [],
+
                 borderColor: "#8b5cf6",
                 backgroundColor: "rgba(139, 92, 246, 0.12)",
+
+                borderWidth: 3,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+
                 tension: 0.4,
                 fill: true
             },
@@ -93,17 +228,26 @@ const graficoFinanceiro = new Chart(ctx, {
             {
                 label: "Despesas",
                 data: [],
+
                 borderColor: "#f97316",
                 backgroundColor: "rgba(249, 115, 22, 0.10)",
+
+                borderWidth: 3,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+
                 tension: 0.4,
                 fill: true
             }
+
         ]
+
     },
 
     plugins: [mensagemVazia],
 
     options: {
+
         responsive: true,
         maintainAspectRatio: false,
 
@@ -113,44 +257,91 @@ const graficoFinanceiro = new Chart(ctx, {
         },
 
         plugins: {
+
             legend: {
+                position: "top",
+
                 labels: {
-                    color: "#ffffff"
-                }
-            }
-        },
-
-        scales: {
-            x: {
-                ticks: {
-                    color: "#9ca3af"
-                },
-
-                grid: {
-                    color: "rgba(255,255,255,0.05)"
+                    color: "#f8fafc",
+                    usePointStyle: true,
+                    padding: 20,
+                    font: {
+                        family: "Poppins",
+                        size: 11
+                    }
                 }
             },
 
-            y: {
-                beginAtZero: true,
+            tooltip: {
+
+                callbacks: {
+
+                    label(context) {
+
+                        return `${context.dataset.label}: ${formatarMoeda(context.parsed.y)}`;
+
+                    }
+
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
 
                 ticks: {
-                    color: "#9ca3af",
-
-                    callback(value) {
-                        return "R$ " + value;
+                    color: "#94a3b8",
+                    font: {
+                        family: "Poppins",
+                        size: 10
                     }
                 },
 
                 grid: {
+                    color: "rgba(255,255,255,0.04)"
+                }
+
+            },
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    color: "#94a3b8",
+
+                    callback(valor) {
+                        return formatarMoeda(valor);
+                    },
+
+                    font: {
+                        family: "Poppins",
+                        size: 10
+                    }
+
+                },
+
+                grid: {
                     color: "rgba(255,255,255,0.05)"
                 }
+
             }
+
         }
+
     }
+
 });
 
-// Atualizar gráfico com os dados reais
+
+/* =========================================
+   ATUALIZAR GRÁFICO
+========================================= */
+
 function atualizarGraficoFinanceiro() {
 
     const movimentacoes = buscarMovimentacoes();
@@ -170,7 +361,9 @@ function atualizarGraficoFinanceiro() {
 
             if (item.data !== dataAtual) return;
 
-            const valor = Number(item.valor) || 0;
+            const valor = Number(item.valor);
+
+            if (!Number.isFinite(valor) || valor < 0) return;
 
             if (item.tipo === "receita") {
                 totalReceitas += valor;
@@ -198,7 +391,35 @@ function atualizarGraficoFinanceiro() {
     graficoFinanceiro.data.datasets[1].data = despesas;
 
     graficoFinanceiro.update();
+
 }
 
-// Inicializar
-atualizarGraficoFinanceiro();
+
+/* =========================================
+   ATUALIZAR FINANCEIRO
+========================================= */
+
+function atualizarFinanceiro() {
+
+    atualizarCardsFinanceiros();
+    atualizarGraficoFinanceiro();
+
+}
+
+
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
+
+atualizarFinanceiro();
+
+
+/* Atualiza caso os dados mudem em outra aba */
+
+window.addEventListener("storage", evento => {
+
+    if (evento.key === CHAVE_FINANCEIRO || evento.key === null) {
+        atualizarFinanceiro();
+    }
+
+});
