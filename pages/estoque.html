@@ -332,5 +332,108 @@
     <!-- JAVASCRIPT DO ESTOQUE -->
     <!-- Será conectado quando criarmos estoque.js -->
 
+    <!-- MODAL DE CADASTRO / EDIÇÃO -->
+<div class="modal-overlay" id="modalEstoque">
+    <div class="modal-container">
+        <div class="modal-header">
+            <div>
+                <h3 id="tituloModalEstoque">Adicionar peça</h3>
+                <p>Preencha os dados da peça.</p>
+            </div>
+
+            <button type="button" id="fecharModalEstoque" class="btn-acao">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="formEstoque">
+            <input type="hidden" id="pecaId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nomePeca">Nome da peça *</label>
+                    <input type="text" id="nomePeca" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="modeloPeca">Modelo</label>
+                    <input type="text" id="modeloPeca">
+                </div>
+
+                <div class="form-group">
+                    <label for="codigoPeca">Código</label>
+                    <input type="text" id="codigoPeca">
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoPeca">Tipo *</label>
+                    <select id="tipoPeca" required>
+                        <option value="">Selecione</option>
+                        <option value="tela">Tela</option>
+                        <option value="bateria">Bateria</option>
+                        <option value="conector">Conector</option>
+                        <option value="camera">Câmera</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="origemPeca">Origem *</label>
+                    <select id="origemPeca" required>
+                        <option value="loja">Loja</option>
+                        <option value="cliente">Cliente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidadePeca">Quantidade *</label>
+                    <input type="number" id="quantidadePeca" min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidadeMinimaPeca">Estoque mínimo</label>
+                    <input type="number" id="quantidadeMinimaPeca" min="0" step="1" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="statusPeca">Status *</label>
+                    <select id="statusPeca" required>
+                        <option value="disponivel">Disponível</option>
+                        <option value="em-uso">Em uso</option>
+                        <option value="manutencao">Manutenção</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="custoPeca">Custo (R$)</label>
+                    <input type="number" id="custoPeca" min="0" step="0.01" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="precoVendaPeca">Preço de venda (R$)</label>
+                    <input type="number" id="precoVendaPeca" min="0" step="0.01" value="0">
+                </div>
+
+                <div class="form-group form-full">
+                    <label for="observacaoPeca">Observações</label>
+                    <textarea id="observacaoPeca" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancelar" id="cancelarModalEstoque">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-salvar" id="salvarPeca">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Salvar peça
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="../js/estoque.js"></script>
+
 </body>
 </html>
